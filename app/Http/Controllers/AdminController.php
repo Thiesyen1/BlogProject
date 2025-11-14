@@ -8,6 +8,8 @@ use App\Models\Post;
 use App\Models\Categories;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\HomeController;
+use Illuminate\Support\Facades\Hash;
+
 
 class AdminController extends Controller
 {
@@ -157,4 +159,180 @@ class AdminController extends Controller
 
         return redirect()->back()->with('message', 'Post Status Changed to Rejected');
     }
+
+    public function edit_cat_page($id)
+    {
+
+        $categories = Categories::find($id);
+        
+
+        return view('admin.edit_cat_page', compact( 'categories'));
+        
+    }
+
+
+    public function update_category(Request $request,$id)
+    {
+
+        $data = Categories::find($id);
+
+         $data->cat_name = $request->cat_name;
+
+
+        $data->save();
+
+        return redirect()->back()->with('message', 'Category Updated Successfully');
+        
+    }
+
+     public function category_delete($id)
+    {
+
+        $categories = Categories::find($id);
+
+        $categories->delete();
+
+        return redirect()->back()->with('message','Category Deleted Successfully');
+        
+    }
+
+    public function show_admin()
+    {
+
+     $user = Auth()->user();
+
+     $usertype=$user->usertype;
+
+     $data=User::where('usertype','=',$usertype)->get();
+
+
+        return view('admin.show_admin', compact('data'));
+    }
+
+    public function add_admin_page()
+    {
+        return view('admin.add_admin_page');
+    }
+
+
+    public function add_admin(Request $request)
+    {
+
+        $user= new User;
+
+        $user->name = $request->name;
+        $user->phone = $request->phone;
+        $user->email = $request->email;
+        $user->password = Hash::make($request->password);
+        $user->usertype = 'admin';
+
+        $user->save();
+
+        return redirect()->back()->with('message','New Admin Added Successfully');
+    }
+
+    public function edit_admin_page($id)
+    {
+
+        $data = User::find($id);
+
+        return view('admin.edit_admin_page', compact('data'));
+        
+    }
+
+    public function update_admin(Request $request, $id)
+    {
+        $data = User::find($id);
+
+        $data->name = $request->name;
+        $data->phone = $request->phone;
+        $data->email = $request->email;
+
+        // Update password ONLY if a new one is provided
+        if ($request->password != null) {
+            $data->password = Hash::make($request->password);
+        }
+
+        if ($request->image) {
+            $imagename = time().'.'.$request->image->getClientOriginalExtension();
+            $request->image->move('adminimage', $imagename);
+            $data->profile_photo_path = $imagename;  // fix field name
+        }
+
+        $data->save();
+
+        return redirect()->back()->with('message', 'Admin Updated Successfully');
+    }
+
+    public function admin_delete($id)
+    {
+
+        $data = User::find($id);
+
+        $data->delete();
+
+        return redirect()->back()->with('message','Admin Deleted Successfully');
+        
+    }
+
+
+    public function show_normal_users()
+    {
+
+
+     $usertype='user';
+
+     $data=User::where('usertype','=',$usertype)->get();
+
+
+        return view('admin.show_normal_users', compact('data'));
+    }
+
+
+    public function edit_normalUsers_page($id)
+    {
+
+        $data = User::find($id);
+
+        return view('admin.edit_normalUsers_page', compact('data'));
+        
+    }
+
+    public function update_normalUsers(Request $request, $id)
+    {
+        $data = User::find($id);
+
+        $data->name = $request->name;
+        $data->phone = $request->phone;
+        $data->email = $request->email;
+
+        // Update password ONLY if a new one is provided
+        if ($request->password != null) {
+            $data->password = Hash::make($request->password);
+        }
+
+        if ($request->image) {
+            $imagename = time().'.'.$request->image->getClientOriginalExtension();
+            $request->image->move('userimage', $imagename);
+            $data->profile_photo_path = $imagename;  // fix field name
+        }
+
+        $data->save();
+
+        return redirect()->back()->with('message', 'User Updated Successfully');
+    }
+
+    public function normalUsers_delete($id)
+    {
+
+        $data = User::find($id);
+
+        $data->delete();
+
+        return redirect()->back()->with('message','User Deleted Successfully');
+        
+    }
+
+
+
 }

@@ -44,3 +44,30 @@ Route::post('/my_post_update/{id}', [HomeController::class, 'my_post_update'])->
 Route::get('/accept_post/{id}', [AdminController::class, 'accept_post']);
 
 Route::get('/reject_post/{id}', [AdminController::class, 'reject_post']);
+
+Route::get('/edit_cat_page/{id}', [AdminController::class, 'edit_cat_page']);
+
+Route::post('/update_category/{id}', [AdminController::class, 'update_category']);
+
+Route::get('/category_delete/{id}', [AdminController::class, 'category_delete']);
+
+Route::get('/show_admin', [AdminController::class, 'show_admin']);
+
+Route::get('/add_admin_page', [AdminController::class, 'add_admin_page']);
+
+Route::post('/add_admin', [AdminController::class, 'add_admin']);
+
+Route::get('/edit_admin_page/{id}', [AdminController::class, 'edit_admin_page']);
+
+Route::post('/update_admin/{id}', [AdminController::class, 'update_admin']);
+
+Route::get('/admin_delete/{id}', [AdminController::class, 'admin_delete']);
+
+Route::get('/show_normal_users', [AdminController::class, 'show_normal_users']);
+
+Route::get('/edit_normalUsers_page/{id}', [AdminController::class, 'edit_normalUsers_page']);
+
+Route::post('/update_normalUsers/{id}', [AdminController::class, 'update_normalUsers']);
+
+Route::get('/normalUsers_delete/{id}', [AdminController::class, 'normalUsers_delete']);
+

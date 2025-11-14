@@ -56,7 +56,6 @@
 
         <table class="table_deg">
           <tr class="th_deg">
-            <th>Category ID</th>
             <th>Category Name</th>
             <th>Delete</th>
             <th>Edit</th>
@@ -64,15 +63,14 @@
 
           @foreach ($categories as $category)
             <tr>
-              <td>{{ $category->id }}</td>
               <td>{{ $category->cat_name }}</td>
               <td>
-                <a href="{{ url('delete_category', $category->id) }}" 
+                <a href="{{ url('category_delete', $category->id) }}" 
                    class="btn btn-danger" 
                    onclick="confirmation(event)">Delete</a>
               </td>
               <td>
-                <a href="{{ url('edit_category', $category->id) }}" 
+                <a href="{{ url('edit_cat_page', $category->id) }}" 
                    class="btn btn-success">Edit</a>
               </td>
             </tr>

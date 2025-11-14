@@ -114,7 +114,13 @@
             </td>
 
         </tr>
-    @endforeach    
+    @endforeach 
+    
+            <tr>
+            <td colspan="4">
+              <a href="{{ url('post_page') }}" class="btn btn-success">Add New Post By Admin</a>
+            </td>
+          </tr>
 
 </table>
 

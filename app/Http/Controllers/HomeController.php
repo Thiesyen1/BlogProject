@@ -19,6 +19,8 @@ class HomeController extends Controller
 
             $post = Post::with('category')->where('post_status','=','active')->get();
 
+            
+
 
 
             $usertype = Auth()->user()->usertype;
@@ -30,10 +32,9 @@ class HomeController extends Controller
 
             else if($usertype=='admin')
             {
+                
 
-                 $user=Auth()->user();
-
-                return view('admin.adminhome', compact('user'));
+                return view('admin.adminhome');
             }
 
             else
